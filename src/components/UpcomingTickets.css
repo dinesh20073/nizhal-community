@@ -152,8 +152,15 @@
   font-size: 27px;
   font-weight: 700;
   line-height: 1.25;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-family: 'Cabin', sans-serif;
+}
+
+.upcoming-events-section .item-left .desc {
+  color: #555;
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-bottom: 12px;
 }
 
 .upcoming-events-section .item-left .sce,
@@ -302,6 +309,12 @@
   .upcoming-events-section .item-left .title {
     font-size: 17px;
     margin-bottom: 6px;
+  }
+
+  .upcoming-events-section .item-left .desc {
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin-bottom: 8px;
   }
 
   .upcoming-events-section .item-left .event {

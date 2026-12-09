@@ -21,35 +21,38 @@ const UpcomingTickets: React.FC = () => {
 
       <div className="container">
         <div className="ticket-single-wrap">
-          {/* Single Event Ticket - Will Be Announced Soon */}
+          {/* Single Event Ticket - DEAR DECEMBER */}
           <div className="item">
             <div className="item-right">
-              <h2 className="num">--</h2>
-              <p className="day">SOON</p>
+              <h2 className="num">13</h2>
+              <p className="day">Dec</p>
               <span className="up-border"></span>
               <span className="down-border"></span>
             </div>
             
             <div className="item-left">
               <div>
-                <p className="event">Community Gathering</p>
-                <h2 className="title">Will Be Announced Soon</h2>
+                <p className="event">Community Gathering · EVT-2026-0002</p>
+                <h2 className="title">✨DEAR DECEMBER – Nizhal’s 11th Event✨</h2>
+                <p className="desc">
+                  Dear 2026, we have a LOT to talk about! 💌 A little reflection, a little nostalgia, fun journaling prompts, honest conversations, and stories worth sharing. Let’s turn the pages, revisit the memories, and give 2026 the goodbye it deserves. ❤️
+                </p>
                 
                 <div className="sce">
                   <span className="icon">
                     <i className="fa fa-calendar"></i>
                   </span>
-                  <p>Date & time will be announced soon <br /> Upcoming community circles & experiences</p>
+                  <p>Sunday, 13 Dec 2026 <br /> 04:30 PM onwards</p>
                 </div>
                 <div className="loc">
                   <span className="icon">
                     <i className="fa fa-map-marker"></i>
                   </span>
-                  <p>Chennai, Tamil Nadu <br /> Gathering venue revealed soon</p>
+                  <p>Edward Elliot&apos;s Beach <br /> Open to All · Unlimited Capacity</p>
                 </div>
               </div>
               <div className="btn-wrap">
-                <button className="booked" onClick={handleBookingClick}>Notify Me</button>
+                <button className="booked" onClick={handleBookingClick}>Bookings</button>
               </div>
             </div>
           </div>
