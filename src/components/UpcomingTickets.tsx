@@ -3,10 +3,6 @@ import './UpcomingTickets.css';
 import upcomingBgUrl from '../assets/upcoming-bg.png';
 
 const UpcomingTickets: React.FC = () => {
-  const handleBookingClick = () => {
-    window.dispatchEvent(new CustomEvent('openUpcomingEventModal'));
-  };
-
   return (
     <section className="upcoming-events-section" id="upcoming-events">
       {/* Background Image from user Google Drive in Colour (No Blur) */}
@@ -52,7 +48,14 @@ const UpcomingTickets: React.FC = () => {
                 </div>
               </div>
               <div className="btn-wrap">
-                <button className="booked" onClick={handleBookingClick}>Bookings</button>
+                <a
+                  href="https://www.nizhalcommunity.in/register/dear-december/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="booked"
+                >
+                  Book
+                </a>
               </div>
             </div>
           </div>

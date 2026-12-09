@@ -200,6 +200,8 @@
 .upcoming-events-section .booked,
 .upcoming-events-section .tickets,
 .upcoming-events-section .cancel {
+  display: inline-block;
+  text-decoration: none;
   color: #fff;
   padding: 8px 24px;
   font-size: 16px;
