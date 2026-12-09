@@ -54,7 +54,7 @@ const UpcomingTickets: React.FC = () => {
                   rel="noreferrer"
                   className="booked"
                 >
-                  Book
+                  Book Your Pass
                 </a>
               </div>
             </div>

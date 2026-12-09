@@ -193,8 +193,8 @@
 
 .upcoming-events-section .btn-wrap {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 6px;
+  justify-content: center;
+  margin-top: 12px;
 }
 
 .upcoming-events-section .booked,
