@@ -32,10 +32,10 @@ const UpcomingTickets: React.FC = () => {
             
             <div className="item-left">
               <div>
-                <p className="event">Community Gathering · EVT-2026-0002</p>
-                <h2 className="title">✨DEAR DECEMBER – Nizhal’s 11th Event✨</h2>
+                <p className="event">Nizhal&apos;s 11th Events</p>
+                <h2 className="title">DEAR DECEMBER – Nizhal’s 11th Event</h2>
                 <p className="desc">
-                  Dear 2026, we have a LOT to talk about! 💌 A little reflection, a little nostalgia, fun journaling prompts, honest conversations, and stories worth sharing. Let’s turn the pages, revisit the memories, and give 2026 the goodbye it deserves. ❤️
+                  Dear 2026, we have a LOT to talk about! A little reflection, a little nostalgia, fun journaling prompts, honest conversations, and stories worth sharing. Let’s turn the pages, revisit the memories, and give 2026 the goodbye it deserves.
                 </p>
                 
                 <div className="sce">
@@ -48,7 +48,7 @@ const UpcomingTickets: React.FC = () => {
                   <span className="icon">
                     <i className="fa fa-map-marker"></i>
                   </span>
-                  <p>Edward Elliot&apos;s Beach <br /> Open to All · Unlimited Capacity</p>
+                  <p>Edward Elliot&apos;s Beach</p>
                 </div>
               </div>
               <div className="btn-wrap">
