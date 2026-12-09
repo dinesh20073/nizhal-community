@@ -29,7 +29,7 @@ const UpcomingTickets: React.FC = () => {
             <div className="item-left">
               <div>
                 <p className="event">Nizhal&apos;s 11th Events</p>
-                <h2 className="title">DEAR DECEMBER – Nizhal’s 11th Event</h2>
+                <h2 className="title">DEAR DECEMBER</h2>
                 <p className="desc">
                   Dear 2026, we have a LOT to talk about! A little reflection, a little nostalgia, fun journaling prompts, honest conversations, and stories worth sharing. Let’s turn the pages, revisit the memories, and give 2026 the goodbye it deserves.
                 </p>
