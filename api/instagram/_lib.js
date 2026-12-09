@@ -18,13 +18,47 @@ let cache = {
 
 // Try to load cached posts from local disk to avoid any unnecessary external requests
 const CACHE_FILE = path.join(process.cwd(), '.cache', 'instagram-feed.json');
+const PHOSPHOR_PROXY_BASE = 'https://phosphor.utils.elfsightcdn.com/';
+
+/**
+ * Wraps expiring Instagram CDN URLs in Elfsight's persistent Phosphor media proxy
+ * so images and videos never fail with HTTP 403 when Meta CDN signatures expire.
+ */
+function proxyMediaUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  if (url.startsWith(PHOSPHOR_PROXY_BASE) || url.startsWith('/')) return url;
+  return `${PHOSPHOR_PROXY_BASE}?url=${encodeURIComponent(url)}`;
+}
+
+function normalizeCachedItem(item) {
+  if (!item || typeof item !== 'object') return item;
+  return {
+    ...item,
+    media_url: proxyMediaUrl(item.media_url),
+    thumbnail_url: proxyMediaUrl(item.thumbnail_url),
+    author: item.author
+      ? {
+          ...item.author,
+          profilePictureUrl: proxyMediaUrl(item.author.profilePictureUrl),
+        }
+      : item.author,
+    slides: Array.isArray(item.slides)
+      ? item.slides.map((s) => ({
+          ...s,
+          url: proxyMediaUrl(s.url),
+          thumbnail: proxyMediaUrl(s.thumbnail),
+        }))
+      : item.slides,
+  };
+}
+
 function loadDiskCache() {
   try {
     if (fs.existsSync(CACHE_FILE)) {
       const raw = fs.readFileSync(CACHE_FILE, 'utf8');
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.data) && parsed.data.length > 0) {
-        cache.data = parsed.data;
+        cache.data = parsed.data.map(normalizeCachedItem);
         cache.timestamp = parsed.timestamp || Date.now();
         if (parsed.tokenInfo?.token) cachedTokenInfo = parsed.tokenInfo;
       }
@@ -161,17 +195,20 @@ export async function fetchElfsightFeed(limit = 100) {
         const isMedVideo = m.type === 'video';
         return {
           type: isMedVideo ? 'video' : 'image',
-          url: isMedVideo ? (m.url || m.thumbnail?.url || '') : (m.thumbnail?.url || m.url || ''),
-          thumbnail: m.thumbnail?.url || m.cover?.thumbnail?.url || '',
+          url: proxyMediaUrl(isMedVideo ? (m.url || m.thumbnail?.url || '') : (m.thumbnail?.url || m.url || '')),
+          thumbnail: proxyMediaUrl(m.thumbnail?.url || m.cover?.thumbnail?.url || ''),
         };
       });
+
+      const proxiedMediaUrl = proxyMediaUrl(mediaUrl);
+      const proxiedThumbUrl = proxyMediaUrl(thumbUrl || mediaUrl);
 
       return {
         id: p.vendorId || p.link || `ig-${Math.random().toString(36).slice(2, 9)}`,
         caption: p.caption || '',
         media_type: isVideo ? 'VIDEO' : (p.type === 'album' ? 'CAROUSEL_ALBUM' : 'IMAGE'),
-        media_url: mediaUrl,
-        thumbnail_url: thumbUrl || mediaUrl,
+        media_url: proxiedMediaUrl,
+        thumbnail_url: proxiedThumbUrl,
         permalink: p.link || 'https://www.instagram.com/nizhal.community/',
         timestamp: p.publishedAt || new Date().toISOString(),
         likesCount: p.likesCount ?? 0,
@@ -180,10 +217,10 @@ export async function fetchElfsightFeed(limit = 100) {
         author: {
           username: 'nizhal.community',
           name: 'Nizhal Community',
-          profilePictureUrl: nizhalProfilePic || p.author?.profilePictureUrl || '',
+          profilePictureUrl: proxyMediaUrl(nizhalProfilePic || p.author?.profilePictureUrl || ''),
         },
         slides: rawMediaList.length > 0 ? rawMediaList : [
-          { type: isVideo ? 'video' : 'image', url: mediaUrl, thumbnail: thumbUrl }
+          { type: isVideo ? 'video' : 'image', url: proxiedMediaUrl, thumbnail: proxiedThumbUrl }
         ],
       };
     });
